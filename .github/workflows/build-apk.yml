@@ -24,6 +24,15 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Check Java Version
+        run: |
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+          
+      - name: Check Gradle Version
+        working-directory: android
+        run: ./gradlew --version
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
